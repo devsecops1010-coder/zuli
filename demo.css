@@ -1,0 +1,15 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { direction: rtl; font-family: "Assistant","Heebo","Rubik",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif; color: #0f172a; background: #f8fafc; padding-inline-end: 350px; }
+.store-top { background: #0f172a; color: #fff; }
+.brandbar { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 12px 20px; font-size: 14px; font-weight: 600; }
+.cart { font-size: 20px; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 36px auto; padding: 0 20px; }
+.gallery .hero { height: 420px; background: linear-gradient(135deg,#e0f2fe,#ede9fe); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 140px; }
+.info { padding-top: 24px; }
+.brand { color: #6366f1; font-size: 22px; font-weight: 700; }
+.info h1 { font-size: 26px; margin: 6px 0; }
+.vol { color: #64748b; margin-bottom: 18px; }
+.price { font-size: 40px; font-weight: 800; margin-bottom: 22px; }
+.add { background: linear-gradient(135deg,#0ea5e9,#6366f1); color: #fff; border: 0; border-radius: 10px; padding: 14px 28px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.note { margin-top: 24px; color: #94a3b8; font-size: 13px; line-height: 1.6; max-width: 430px; }
+@media (max-width: 900px) { body { padding-inline-end: 0; } .product { grid-template-columns: 1fr; } .gallery .hero { height: 280px; font-size: 96px; } }

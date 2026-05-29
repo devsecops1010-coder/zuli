@@ -1,0 +1,27 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 320px; direction: rtl; font-family: "Assistant","Heebo","Rubik",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif; color: #0f172a; background: #fff; }
+.top { display: flex; align-items: center; gap: 10px; padding: 14px; color: #fff; background: linear-gradient(135deg,#0ea5e9,#6366f1); }
+.logo { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.22); border-radius: 8px; font-weight: 800; font-size: 16px; }
+.ttl { flex: 1; line-height: 1.25; }
+.ttl strong { font-size: 16px; }
+.ttl small { display: block; font-size: 11px; opacity: .92; }
+.priv { font-size: 10px; font-weight: 700; background: rgba(255,255,255,.25); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+main { padding: 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.row-ttl { font-size: 14px; font-weight: 600; }
+.row-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; flex: 0 0 auto; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; cursor: pointer; background: #cbd5e1; border-radius: 999px; transition: .2s; }
+.slider::before { content: ""; position: absolute; height: 18px; width: 18px; right: 3px; top: 3px; background: #fff; border-radius: 999px; transition: .2s; }
+.switch input:checked + .slider { background: #6366f1; }
+.switch input:checked + .slider::before { transform: translateX(-20px); }
+.btn { width: 100%; margin: 8px 0 2px; border: 0; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#0ea5e9,#6366f1); cursor: pointer; font-family: inherit; }
+.btn:active { transform: translateY(1px); }
+.block { margin-top: 14px; }
+.block-ttl { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11px; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 4px 10px; font-weight: 600; }
+.privacy { margin-top: 14px; font-size: 11px; line-height: 1.55; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 9px 11px; }
+.link { display: block; margin-top: 10px; font-size: 12px; color: #6366f1; text-decoration: none; font-weight: 600; }
+.link:hover { text-decoration: underline; }

@@ -3,26 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:title" content="בושם Miss Dior א.ד.פ לאשה 100 מ״ל — Christian Dior" />
     <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="src/panel.css" />
-    <title>בושם Miss Dior א.ד.פ לאשה 100 מ״ל | חנות לדוגמה</title>
+    <link rel="stylesheet" href="extension/src/panel.css" />
+    <title>זוּלִי — דמו</title>
   </head>
   <body>
-    <div class="store-top"><div class="brandbar"><span>חנות לדוגמה</span><span class="cart">🛒</span></div></div>
-    <main class="product">
-      <div class="gallery"><div class="hero">🌸</div></div>
-      <div class="info">
-        <p class="brand">Dior</p>
-        <h1>Miss Dior א.ד.פ לאשה</h1>
-        <p class="vol">100 מ״ל</p>
-        <p class="price">₪622</p>
-        <button class="add">🛒 הוספה לסל</button>
-        <p class="note">דף לדוגמה להדגמת התוסף. החלונית מימין בונה קישורי השוואת-מחיר וקופונים אמיתיים למוצר — בלי לאסוף מידע. בפועל התוסף עובד על אתרי קניות אמיתיים.</p>
-      </div>
+    <header class="demo-top">
+      <div class="brand"><span class="logo">₪</span> זוּלִי — דמו</div>
+      <span class="sub">בחר סוג עמוד · החלונית מימין מתאימה את עצמה</span>
+    </header>
+
+    <nav class="switch">
+      <button data-v="shopping" class="active">🛍️ מוצר</button>
+      <button data-v="flights">✈️ טיסה</button>
+      <button data-v="hotels">🏨 מלון</button>
+      <button data-v="dining">🍽️ מסעדה</button>
+    </nav>
+
+    <main class="mock">
+      <div class="mock-emoji" id="m-emoji">🌸</div>
+      <div class="mock-kind" id="m-kind">דף מוצר לדוגמה</div>
+      <h1 id="m-title">בושם Miss Dior א.ד.פ לאשה 100 מ״ל</h1>
+      <p id="m-sub">₪622 · חנות לדוגמה</p>
+      <p class="note">
+        זוהי הדגמה. החלונית מימין בונה <b>קישורי השוואה וקופונים אמיתיים</b> לפי סוג העמוד —
+        בלי לאסוף עליך מידע. בפועל התוסף עובד אוטומטית על אתרי קניות, טיסות, מלונות ומסעדות אמיתיים.
+      </p>
     </main>
-    <script src="src/sources.js"></script>
-    <script src="src/panel.js"></script>
+
+    <script src="extension/src/verticals.js"></script>
+    <script src="extension/src/panel.js"></script>
     <script src="demo.js"></script>
   </body>
 </html>

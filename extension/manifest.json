@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "זוּלִי — השוואת מחירים וקופונים",
+  "version": "1.1.0",
+  "description": "מזהה מה אתם צופים בו — מוצר, טיסה, מלון או מסעדה — ומציע השוואת מחיר וקופונים באתרים אחרים. מקומי ופרטי, בלי לאסוף עליכם מידע.",
+  "action": {
+    "default_title": "זוּלִי",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["activeTab", "storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.com/*",
+        "*://*.aliexpress.com/*",
+        "*://*.ebay.com/*",
+        "*://*.ksp.co.il/*",
+        "*://*.ivory.co.il/*",
+        "*://*.bug.co.il/*",
+        "*://*.terminalx.com/*",
+        "*://*.last-price.co.il/*",
+        "*://*.skyscanner.com/*",
+        "*://*.skyscanner.net/*",
+        "*://*.kayak.com/*",
+        "*://*.kiwi.com/*",
+        "*://*.elal.co.il/*",
+        "*://www.google.com/travel/*",
+        "*://*.booking.com/*",
+        "*://*.hotels.com/*",
+        "*://*.agoda.com/*",
+        "*://*.trivago.com/*",
+        "*://*.airbnb.com/*",
+        "*://*.expedia.com/*",
+        "*://*.rest.co.il/*",
+        "*://*.tripadvisor.com/*"
+      ],
+      "js": ["src/verticals.js", "src/panel.js", "src/content.js"],
+      "css": ["src/panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

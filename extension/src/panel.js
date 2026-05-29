@@ -1,5 +1,5 @@
-/* זוּלִי — panel builder. Builds real public search links; no fabricated data,
-   no inline styles (CSP-safe). Used by content.js and the demo page. */
+/* זוּלִי — panel builder. Renders the chosen vertical's REAL public search links.
+   No fabricated data, no inline styles (CSP-safe). Used by content.js + demo pages. */
 (() => {
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -14,7 +14,6 @@
         <span class="zuli-go">פתח ›</span>
       </a>`;
   }
-
   function couponHTML(url, store) {
     return `
       <a class="zuli-row zuli-coupon" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
@@ -24,8 +23,12 @@
       </a>`;
   }
 
-  function panelHTML(query, engines, couponUrl, store) {
-    const rows = engines.map(rowHTML).join("");
+  function panelHTML(query, vertical, store) {
+    const q = query || "מה שאתה מחפש";
+    const rows = vertical.engines.map((e) => rowHTML({ ...e, url: e.build(query || "") })).join("");
+    const coupon = vertical.coupon
+      ? `<div class="zuli-section">קופונים</div>${couponHTML(window.ZULI_couponUrl(store), store)}`
+      : "";
     return `
       <div class="zuli-header">
         <span class="zuli-logo">₪</span>
@@ -33,11 +36,10 @@
         <span class="zuli-badge">🔒 פרטי</span>
         <button class="zuli-x" title="מזער">×</button>
       </div>
-      <div class="zuli-query">השווה את <b>${esc(query || "המוצר הזה")}</b> באתרים אחרים:</div>
+      <div class="zuli-query">השווה ${esc(vertical.label)}: <b>${esc(q)}</b></div>
       <div class="zuli-body">
         ${rows}
-        <div class="zuli-section">קופונים</div>
-        ${couponHTML(couponUrl, store)}
+        ${coupon}
       </div>
       <div class="zuli-foot">🔒 הכול מקומי · זוּלִי לא אוסף מידע ולא שולח דבר לשרת. הקישורים נפתחים באתרי החיפוש הרשמיים.</div>`;
   }
@@ -45,15 +47,13 @@
   const $id = (id) => document.getElementById(id);
 
   window.ZULI = {
-    render(query, store) {
+    render(query, vertical, store) {
+      if (!vertical) return; // silence when no confident vertical
       this.remove();
       const q = window.ZULI_cleanQuery ? window.ZULI_cleanQuery(query) : query;
-      const engines = window.ZULI_ENGINES.map((e) => ({
-        name: e.name, hint: e.hint, short: e.short, url: e.build(q || ""),
-      }));
       const root = document.createElement("div");
       root.id = "zuli-root";
-      root.innerHTML = panelHTML(q, engines, window.ZULI_couponUrl(store), store);
+      root.innerHTML = panelHTML(q, vertical, store);
       document.documentElement.appendChild(root);
 
       const tab = document.createElement("button");

@@ -1,15 +1,33 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { direction: rtl; font-family: "Assistant","Heebo","Rubik",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif; color: #0f172a; background: #f8fafc; padding-inline-end: 350px; }
-.store-top { background: #0f172a; color: #fff; }
-.brandbar { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 12px 20px; font-size: 14px; font-weight: 600; }
-.cart { font-size: 20px; }
-.product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 36px auto; padding: 0 20px; }
-.gallery .hero { height: 420px; background: linear-gradient(135deg,#e0f2fe,#ede9fe); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 140px; }
-.info { padding-top: 24px; }
-.brand { color: #6366f1; font-size: 22px; font-weight: 700; }
-.info h1 { font-size: 26px; margin: 6px 0; }
-.vol { color: #64748b; margin-bottom: 18px; }
-.price { font-size: 40px; font-weight: 800; margin-bottom: 22px; }
-.add { background: linear-gradient(135deg,#0ea5e9,#6366f1); color: #fff; border: 0; border-radius: 10px; padding: 14px 28px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.note { margin-top: 24px; color: #94a3b8; font-size: 13px; line-height: 1.6; max-width: 430px; }
-@media (max-width: 900px) { body { padding-inline-end: 0; } .product { grid-template-columns: 1fr; } .gallery .hero { height: 280px; font-size: 96px; } }
+body {
+  direction: rtl;
+  font-family: "Assistant","Heebo","Rubik",ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;
+  color: #0f172a; background: #f8fafc;
+  padding-right: 350px; /* keep content left of the right-docked panel */
+  min-height: 100vh;
+}
+.demo-top { background: linear-gradient(135deg,#0ea5e9,#6366f1); color: #fff; padding: 18px 28px; }
+.demo-top .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+.demo-top .logo { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; }
+.demo-top .sub { display: block; margin-top: 4px; font-size: 13px; opacity: .92; }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 28px 0; }
+.switch button {
+  border: 1.5px solid #e2e8f0; background: #fff; color: #334155;
+  border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: all .15s;
+}
+.switch button:hover { border-color: #6366f1; }
+.switch button.active { background: linear-gradient(135deg,#0ea5e9,#6366f1); color: #fff; border-color: transparent; }
+
+.mock {
+  max-width: 620px; margin: 28px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 18px; padding: 36px; box-shadow: 0 12px 40px rgba(15,23,42,.06); text-align: center;
+}
+.mock-emoji { font-size: 88px; line-height: 1; }
+.mock-kind { margin-top: 12px; font-size: 12px; font-weight: 700; color: #6366f1; text-transform: none; letter-spacing: .02em; }
+.mock h1 { font-size: 28px; margin: 8px 0 6px; }
+#m-sub { color: #64748b; font-size: 16px; }
+.note { margin-top: 22px; font-size: 13px; line-height: 1.6; color: #94a3b8; }
+
+@media (max-width: 900px) { body { padding-right: 0; } }

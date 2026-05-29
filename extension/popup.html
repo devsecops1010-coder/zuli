@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>זוּלִי</title>
+  </head>
+  <body>
+    <header class="top">
+      <span class="logo">₪</span>
+      <div class="ttl"><strong>זוּלִי</strong><small>השוואת מחירים וקופונים</small></div>
+      <span class="priv">🔒 פרטי</span>
+    </header>
+
+    <main>
+      <div class="row">
+        <div>
+          <div class="row-ttl">הפעלת התוסף</div>
+          <div class="row-sub">חלונית השוואה בדפי מוצר, טיסה, מלון ומסעדה</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="toggle" checked /><span class="slider"></span></label>
+      </div>
+
+      <button id="demo-btn" class="btn">פתח דף דמו לדוגמה</button>
+
+      <div class="block">
+        <div class="block-ttl">תומך ב־</div>
+        <div id="verticals" class="chips"></div>
+      </div>
+
+      <p class="privacy">🔒 <b>פרטיות מלאה.</b> זוּלִי קורא רק את שם הפריט בעמוד הנוכחי כדי לבנות קישורי חיפוש — מקומית. לא נאסף מידע גלישה, ושום דבר לא נשלח לשרת.</p>
+      <a id="privacy-link" class="link" href="#">מדיניות הפרטיות המלאה ›</a>
+    </main>
+
+    <script src="src/verticals.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
